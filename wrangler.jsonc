@@ -1,9 +1,11 @@
+
 {
   "name": "daily-dua",
   "compatibility_date": "2026-12-01",
-  "main": "worker.js",
+  "main": "src/index.js",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   },
   "d1_databases": [
     {
