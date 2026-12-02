@@ -15,37 +15,37 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%231d5f94' stroke-width='1.2'%3E%3Crect x='30' y='30' width='60' height='60'/%3E%3Crect x='30' y='30' width='60' height='60' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='18'/%3E%3Cpath d='M0 0L30 30M120 0L90 30M0 120L30 90M120 120L90 90'/%3E%3C/svg%3E");background-size:120px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{filter:invert(1);opacity:.07}}
-main{position:relative;max-width:720px;margin:0 auto;padding:20px 14px 60px}
-h1{font-family:'Amiri',serif;font-size:1.7rem;margin:0;line-height:1.1}
-.sub{color:var(--mute);margin:2px 0 0;font-size:.85rem}
+main{position:relative;max-width:720px;margin:0 auto;padding:12px 12px 40px}
+h1{font-family:'Amiri',serif;font-size:1.35rem;margin:0;line-height:1.1}
+.sub{color:var(--mute);margin:1px 0 0;font-size:.72rem}
 .head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:6px}
-.bar .f{flex:none;padding:10px 13px}
-.addb,.tools .rb{width:44px;height:44px;padding:0!important;border-radius:12px!important;font-size:1.4rem!important;font-weight:800!important;background:var(--blue)!important;color:#fff!important;border:0!important}
+.bar .f{flex:none;padding:6px 10px;font-size:.8rem}
+.addb,.tools .rb{width:34px;height:34px;padding:0!important;border-radius:10px!important;font-size:1.1rem!important;font-weight:800!important;background:var(--blue)!important;color:#fff!important;border:0!important}
 .rt{display:flex;align-items:center;gap:8px}
-.gh{margin:14px 4px 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:800}
+.gh{margin:8px 4px 3px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:800}
 .rt #showoff{font-size:.8rem!important;padding:6px 10px!important}
 .bar{display:flex;gap:6px}
-.f{flex:1 1 60px;border:0;border-radius:12px;padding:12px 6px;font:800 1rem 'Nunito',sans-serif;cursor:pointer;background:var(--off);color:var(--offink);transition:background .15s}
+.f{flex:1 1 50px;border:0;border-radius:10px;padding:8px 5px;font:800 .85rem 'Nunito',sans-serif;cursor:pointer;background:var(--off);color:var(--offink);transition:background .15s}
 .f.on{background:var(--blue);color:var(--blueink);box-shadow:0 3px 10px rgba(30,136,229,.35)}
-.tools{display:flex;justify-content:space-between;align-items:center;margin:12px 2px}
+.tools{display:flex;justify-content:space-between;align-items:center;margin:8px 2px}
 .tools button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;font:700 .9rem 'Nunito',sans-serif;cursor:pointer}
-.count{color:var(--mute);font-size:.9rem}
-.row{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;box-shadow:var(--shadow)}
+.count{color:var(--mute);font-size:.78rem}
+.row{position:relative;display:flex;align-items:center;flex-wrap:nowrap;gap:4px 5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 9px;margin-bottom:4px;box-shadow:0 2px 8px rgba(30,100,160,.12)}
 .row.done{background:var(--done);color:var(--doneink)}
 .row.done .name{color:var(--doneink)!important;background:transparent!important}
 .row.off{opacity:.55;border-style:dashed}
-.chk{width:26px;height:26px;accent-color:var(--blue);flex:none;cursor:pointer}
-.name{flex:1 1 140px;font-weight:800;font-size:1.05rem;padding:3px 8px;border-radius:8px;width:fit-content;max-width:100%;overflow-wrap:anywhere}
+.chk{width:20px;height:20px;margin:0;accent-color:var(--blue);flex:none;cursor:pointer}
+.name{flex:1 1 0;min-width:0;font-weight:800;font-size:.84rem;padding:2px 6px;border-radius:7px;width:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .AM .name{background:var(--am-bg);color:var(--am-ink)}
 .PM .name{background:var(--pm-bg);color:var(--pm-ink)}
 .GEN .name{background:var(--gen-bg);color:var(--gen-ink)}
-.act{display:flex;flex-direction:column;align-items:center;border:0;background:none;color:var(--mark);cursor:pointer;font:600 .68rem 'Nunito',sans-serif;padding:2px 4px;min-width:62px}
-.act span{font-size:1.4rem;line-height:1.1}
+.act{display:flex;flex:none;align-items:center;justify-content:center;border:0;background:none;color:var(--mark);cursor:pointer;font-size:0;padding:0 2px;min-width:28px}
+.act span{font-size:1.1rem;line-height:1}
 .act.none{opacity:.35}
-.plus{border:2px dashed var(--mark);background:none;color:var(--mark);width:34px;height:34px;border-radius:50%;font-size:1.2rem;cursor:pointer;line-height:1}
-.dots{border:0;background:none;color:var(--ink);font-size:1.5rem;cursor:pointer;padding:0 6px;font-weight:800}
-.menu{position:absolute;right:10px;top:48px;z-index:20;background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:170px;overflow:hidden}
-.menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:12px 14px;font:700 .95rem 'Nunito',sans-serif;cursor:pointer}
+.plus{border:2px dashed var(--mark);background:none;color:var(--mark);flex:none;width:24px;height:24px;border-radius:50%;font-size:.95rem;cursor:pointer;line-height:1}
+.dots{border:0;background:none;color:var(--ink);flex:none;font-size:1.2rem;cursor:pointer;padding:0 2px;font-weight:800}
+.menu{position:absolute;right:8px;top:36px;z-index:20;background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:170px;overflow:hidden}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:9px 12px;font:700 .85rem 'Nunito',sans-serif;cursor:pointer}
 .menu button:hover{background:rgba(30,136,229,.12)}
 .menu .del{color:#d32f2f}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
