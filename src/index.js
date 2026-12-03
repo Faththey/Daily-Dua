@@ -110,34 +110,45 @@ export default {
             return json({ error: "Invalid record" }, 400);
           }
 
-          if (!deleted && (
-            !data ||
-            typeof data.name !== "string" ||
-            !data.name.trim() ||
-            !["AM", "PM", "GEN"].includes(data.cat) ||
-            typeof data.done !== "boolean" ||
-            typeof data.on !== "boolean" ||
-            typeof data.img !== "string" ||
-            typeof data.link !== "string" ||
-            (data.img && !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(data.img)) ||
-            (data.link && !/^https?:\/\//i.test(data.link))
-          )) {
-            return json({ error: "Invalid item data" }, 400);
-          }
+          // Accept the multi-category format used by the current Daily Dua UI.
+          // Existing single-category records remain readable without migration.
+          let item = {};
+          if (!deleted) {
+            const categories = ["AM", "PM", "GEN"];
+            const validImage = img => typeof img === "string" &&
+              /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img);
+            const validLink = link => typeof link === "string" &&
+              /^https?:\/\//i.test(link);
 
-          const payload = JSON.stringify(
-            deleted ? {} : {
+            if (!data || typeof data !== "object" || Array.isArray(data) ||
+                typeof data.name !== "string" || !data.name.trim() ||
+                typeof data.on !== "boolean" ||
+                !Array.isArray(data.cats) || !data.cats.length ||
+                data.cats.some(c => !categories.includes(c)) ||
+                new Set(data.cats).size !== data.cats.length ||
+                !data.doneMap || typeof data.doneMap !== "object" ||
+                Array.isArray(data.doneMap) ||
+                Object.entries(data.doneMap).some(([c, date]) =>
+                  !categories.includes(c) || typeof date !== "string" ||
+                  !/^\d{4}-\d{1,2}-\d{1,2}$/.test(date)) ||
+                !Array.isArray(data.imgs) || !data.imgs.every(validImage) ||
+                !Array.isArray(data.links) || !data.links.every(validLink) ||
+                (data.ord != null && !Number.isFinite(data.ord))) {
+              return json({ error: "Invalid item data" }, 400);
+            }
+
+            item = {
               id,
               name: data.name,
-              cat: data.cat,
-              done: data.done,
+              cats: data.cats,
+              doneMap: data.doneMap,
               on: data.on,
-              img: data.img,
-              link: data.link,
-              doneDate: typeof data.doneDate === "string"
-                ? data.doneDate : ""
-            }
-          );
+              imgs: data.imgs,
+              links: data.links
+            };
+            if (data.ord != null) item.ord = data.ord;
+          }
+          const payload = JSON.stringify(item);
 
           const now = Date.now();
           let result;
