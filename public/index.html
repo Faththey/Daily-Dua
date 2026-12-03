@@ -65,6 +65,8 @@ h1{font-family:'Amiri',serif;font-size:1.35rem;margin:0;line-height:1.1}
 #lb img{max-width:100%;max-height:88vh;border-radius:12px}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#14324d;color:#fff;padding:10px 16px;border-radius:20px;font-weight:700;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none}
 #toast.show{opacity:1}
+.mvs{display:flex;flex-direction:column;gap:4px;flex:none}
+.mvs .mv{height:24px;width:34px}
 .mv{border:0;background:var(--blue);color:#fff;width:34px;height:28px;border-radius:8px;font-size:.85rem;font-weight:800;cursor:pointer;flex:none;padding:0}
 .tools .rb.on{outline:3px solid #ffb300;outline-offset:1px}
 .en{border:0;border-radius:8px;background:var(--blue);color:#fff;font:800 .72rem 'Nunito',sans-serif;padding:4px 8px;cursor:pointer;flex:none;white-space:nowrap}
@@ -434,12 +436,16 @@ function share(it){
 
 /* Add / edit form */
 function setCats(a){formCats=a.slice();document.querySelectorAll('#fc .f').forEach(function(b){b.classList.toggle('on',formCats.indexOf(b.dataset.c)>-1);});}
+function mvBtns(i,n){
+  return '<div class="mvs"><button type="button" class="mv" data-mv="up" data-k="'+i+'" aria-label="Move up"'+(i===0?' disabled style="opacity:.35"':'')+'>▲</button><button type="button" class="mv" data-mv="down" data-k="'+i+'" aria-label="Move down"'+(i===n-1?' disabled style="opacity:.35"':'')+'>▼</button></div>';
+}
+function mvArr(a,i,d){var j=i+d;if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t;}
 function renderForm(){
   $('links').innerHTML=formLinks.map(function(l,i){
-    return '<div class="lrow"><input type="url" data-i="'+i+'" placeholder="https://…" value="'+esc(l)+'" aria-label="Link '+(i+1)+'"><button type="button" class="mn" data-rm="'+i+'" aria-label="Remove link">−</button></div>';
+    return '<div class="lrow"><input type="url" data-i="'+i+'" placeholder="https://…" value="'+esc(l)+'" aria-label="Link '+(i+1)+'">'+mvBtns(i,formLinks.length)+'<button type="button" class="mn" data-rm="'+i+'" aria-label="Remove link">−</button></div>';
   }).join('');
   $('imgs').innerHTML=formImgs.map(function(d,i){
-    return '<div class="irow"><span class="no">'+(i+1)+'</span><img class="pv" src="'+esc(d)+'" alt=""><button type="button" class="mn" data-rm="'+i+'" aria-label="Remove picture">−</button></div>';
+    return '<div class="irow"><span class="no">'+(i+1)+'</span><img class="pv" src="'+esc(d)+'" alt="">'+mvBtns(i,formImgs.length)+'<button type="button" class="mn" data-rm="'+i+'" aria-label="Remove picture">−</button></div>';
   }).join('');
 }
 function openForm(id,mini){
@@ -463,8 +469,8 @@ $('fc').addEventListener('click',function(e){
 });
 $('mc').onclick=function(){$('modal').hidden=true;};
 $('links').addEventListener('input',function(e){var i=e.target.dataset.i;if(i!==undefined)formLinks[+i]=e.target.value;});
-$('links').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;formLinks.splice(+b.dataset.rm,1);renderForm();});
-$('imgs').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;formImgs.splice(+b.dataset.rm,1);renderForm();});
+$('links').addEventListener('click',function(e){var m=e.target.closest('[data-mv]');if(m){mvArr(formLinks,+m.dataset.k,m.dataset.mv==='up'?-1:1);renderForm();return;}var b=e.target.closest('[data-rm]');if(!b)return;formLinks.splice(+b.dataset.rm,1);renderForm();});
+$('imgs').addEventListener('click',function(e){var m=e.target.closest('[data-mv]');if(m){mvArr(formImgs,+m.dataset.k,m.dataset.mv==='up'?-1:1);renderForm();return;}var b=e.target.closest('[data-rm]');if(!b)return;formImgs.splice(+b.dataset.rm,1);renderForm();});
 $('addlink').onclick=function(){formLinks.push('');renderForm();var ins=$('links').querySelectorAll('input');if(ins.length)ins[ins.length-1].focus();};
 $('addimg').onclick=function(){$('fi').click();};
 $('fi').onchange=function(){
