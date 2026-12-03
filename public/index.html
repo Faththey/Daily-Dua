@@ -65,6 +65,19 @@ h1{font-family:'Amiri',serif;font-size:1.35rem;margin:0;line-height:1.1}
 #lb img{max-width:100%;max-height:88vh;border-radius:12px}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#14324d;color:#fff;padding:10px 16px;border-radius:20px;font-weight:700;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none}
 #toast.show{opacity:1}
+.mv{border:0;background:var(--blue);color:#fff;width:34px;height:28px;border-radius:8px;font-size:.85rem;font-weight:800;cursor:pointer;flex:none;padding:0}
+.tools .rb.on{outline:3px solid #ffb300;outline-offset:1px}
+#pr{position:fixed;inset:0;z-index:55;background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow:auto;padding:0 12px calc(24px + env(safe-area-inset-bottom,0px))}
+#pr[hidden]{display:none}
+.prt{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:2;background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:0 0 12px 12px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;max-width:720px;margin:0 auto}
+.prt b{font-family:'Amiri',serif;font-size:1.2rem}
+.prt button{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:8px 14px;font:800 .9rem 'Nunito',sans-serif;cursor:pointer}
+#prl{max-width:720px;margin:0 auto}
+.pi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin:10px 0}
+.pi.done{opacity:.6}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pi img{width:100%;height:auto;border-radius:10px;display:block}
+.tag{font-size:.7rem;font-weight:800;color:var(--mute)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
 </style>
 </head>
@@ -84,6 +97,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <button id="add" class="addb" aria-label="Add item">+</button>
     <span class="count" id="count"></span>
     <div class="rt">
+      <button id="reord" class="rb" aria-label="Reorder" title="Reorder">↕</button>
+      <button id="pics" class="rb" aria-label="Read pictures" title="Read pictures">🖼️</button>
       <button id="sync" class="rb" aria-label="Sync" title="Sync">⟳</button>
       <button id="reset" class="rb" aria-label="Reset ticks" title="Reset ticks">R</button>
     </div>
@@ -115,6 +130,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   </div>
 </div>
 
+<div id="pr" hidden>
+  <div class="prt"><div><b>Pictures</b> <span class="count" id="prn"></span></div><button id="prc">Close</button></div>
+  <div id="prl"></div>
+</div>
+
 <div class="modal" id="lb" hidden><img id="lbi" alt="Picture"></div>
 <div id="toast"></div>
 
@@ -124,6 +144,7 @@ var KEY='dailyChecklistV1', SKEY='dailyDuaSecret';
 var CATS=['AM','PM','GEN'];
 var S=load();
 var menuId=null, showOff=false, editId=null, formCats=['AM'], formImg='';
+var reorder=false;
 var syncing=false, queued=false, tries=0, tmr=null;
 
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -167,11 +188,11 @@ function call(method,body){
 }
 function payload(it){
   var dm={};CATS.forEach(function(c){if(it.doneMap[c]===today())dm[c]=today();});
-  return {id:it.id,revision:it.rev||0,deleted:false,data:{name:it.name,cats:it.cats,doneMap:dm,on:it.on!==false,img:it.img||'',link:it.link||''}};
+  return {id:it.id,revision:it.rev||0,deleted:false,data:{ord:it.ord,name:it.name,cats:it.cats,doneMap:dm,on:it.on!==false,img:it.img||'',link:it.link||''}};
 }
 function fromServer(r){
   var d=r.data;
-  var it={id:r.id,name:d.name,cats:d.cats,doneMap:d.doneMap,cat:d.cat,done:d.done,doneDate:d.doneDate,on:d.on!==false,img:d.img||'',link:d.link||'',rev:r.revision,dirty:false};
+  var it={id:r.id,ord:d.ord,name:d.name,cats:d.cats,doneMap:d.doneMap,cat:d.cat,done:d.done,doneDate:d.doneDate,on:d.on!==false,img:d.img||'',link:d.link||'',rev:r.revision,dirty:false};
   norm(it);
   CATS.forEach(function(c){if(it.doneMap[c]!==today())delete it.doneMap[c];});
   return it;
@@ -249,24 +270,40 @@ setInterval(function(){if(secret())sync(false);},30000);
 function allOn(){return CATS.every(function(c){return S.sel[c];});}
 
 function isDone(i,c){return i.doneMap[c]===today();}
-function render(){
-  document.querySelectorAll('.bar .f').forEach(function(b){
-    var f=b.dataset.f;b.classList.toggle('on',f==='ALL'?allOn():!!S.sel[f]);
-  });
+function ordOf(i){return typeof i.ord==='number'?i.ord:1e9;}
+function sortItems(){S.items.sort(function(a,b){return ordOf(a)-ordOf(b);});}
+function buildVis(){
+  sortItems();
   var vis=[];
   CATS.forEach(function(c){
     if(!S.sel[c])return;
     S.items.forEach(function(i){if(i.cats.indexOf(c)>-1&&(i.on||showOff))vis.push({it:i,c:c});});
   });
+  return vis;
+}
+function move(it,c,dir){
+  var list=buildVis().filter(function(v){return v.c===c;}).map(function(v){return v.it;});
+  var k=list.indexOf(it),o=list[k+dir];if(!o)return;
+  S.items.forEach(function(x,n){if(x.ord!==n){x.ord=n;x.dirty=true;}});
+  var t=it.ord;it.ord=o.ord;o.ord=t;it.dirty=true;o.dirty=true;
+  save();render();
+}
+function render(){
+  document.querySelectorAll('.bar .f').forEach(function(b){
+    var f=b.dataset.f;b.classList.toggle('on',f==='ALL'?allOn():!!S.sel[f]);
+  });
+  var vis=buildVis();
   var act=vis.filter(function(v){return v.it.on;});
   $('count').textContent=act.filter(function(v){return isDone(v.it,v.c);}).length+' / '+act.length+' done';
   $('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   if(!vis.length){$('list').innerHTML='<div class="empty">Nothing to show. Turn on a filter or tap + to add an item.</div>';return;}
   $('list').innerHTML=vis.map(function(v,k){
     var i=v.it,c=v.c,d=isDone(i,c),key=i.id+'|'+c;
-    return (k===0||vis[k-1].c!==c?'<h3 class="gh">'+({AM:'AM · Morning',PM:'PM · Evening',GEN:'General'})[c]+'</h3>':'')+'<div class="row '+c+(d?' done':'')+(i.on?'':' off')+'" data-id="'+i.id+'" data-c="'+c+'">'+
+    var head=(k===0||vis[k-1].c!==c?'<h3 class="gh">'+({AM:'AM · Morning',PM:'PM · Evening',GEN:'General'})[c]+'</h3>':'')+'<div class="row '+c+(d?' done':'')+(i.on?'':' off')+'" data-id="'+i.id+'" data-c="'+c+'">'+
     '<input type="checkbox" class="chk" data-a="chk" aria-label="Done"'+(d?' checked':'')+(i.on?'':' disabled')+'>'+
-    '<div class="name">'+esc(i.name)+'</div>'+
+    '<div class="name">'+esc(i.name)+'</div>';
+    if(reorder)return head+'<button class="mv" data-a="up" aria-label="Move up">▲</button><button class="mv" data-a="down" aria-label="Move down">▼</button></div>';
+    return head+
     '<button class="act'+(i.img?'':' none')+'" data-a="pic"><span>🖼️</span>tap to view</button>'+
     '<button class="act'+(i.link?'':' none')+'" data-a="vid"><span>▶️</span>tap to play</button>'+
     '<button class="plus" data-a="edit" aria-label="Add link or picture">+</button>'+
@@ -275,6 +312,33 @@ function render(){
     '</div>';
   }).join('');
 }
+
+/* Picture reader: only pictures, in list order, with their own ticks */
+function renderPR(){
+  var list=buildVis().filter(function(v){return v.it.img;});
+  $('prn').textContent=list.filter(function(v){return isDone(v.it,v.c);}).length+' / '+list.length+' done';
+  if(!list.length){$('prl').innerHTML='<div class="empty">No pictures in this list.</div>';return;}
+  $('prl').innerHTML=list.map(function(v){
+    var i=v.it,c=v.c,d=isDone(i,c);
+    return '<div class="pi '+c+(d?' done':'')+'" data-id="'+i.id+'" data-c="'+c+'"><div class="ph"><input type="checkbox" class="chk" data-a="chk" aria-label="Done"'+(d?' checked':'')+(i.on?'':' disabled')+'><div class="name">'+esc(i.name)+'</div><span class="tag">'+c+'</span></div><img src="'+esc(i.img)+'" alt="'+esc(i.name)+'"></div>';
+  }).join('');
+}
+$('pics').onclick=function(){
+  if(!buildVis().some(function(v){return v.it.img;})){toast('No pictures in this list');return;}
+  $('pr').hidden=false;renderPR();
+};
+$('prc').onclick=function(){$('pr').hidden=true;};
+$('prl').addEventListener('click',function(e){
+  var el=e.target.closest('[data-a="chk"]');if(!el)return;
+  var box=el.closest('.pi');var it=S.items.find(function(x){return x.id===box.dataset.id;});if(!it)return;
+  var c=box.dataset.c;
+  if(el.checked)it.doneMap[c]=today();else delete it.doneMap[c];
+  it.dirty=true;save();render();renderPR();
+});
+$('reord').onclick=function(){
+  reorder=!reorder;menuId=null;this.classList.toggle('on',reorder);render();
+  toast(reorder?'Reorder on: use ▲ ▼':'Reorder off');
+};
 
 /* Filters */
 document.querySelector('.bar').addEventListener('click',function(e){
@@ -299,6 +363,7 @@ $('list').addEventListener('click',function(e){
   var row=el.closest('.row');var it=S.items.find(function(x){return x.id===row.dataset.id;});if(!it)return;
   var c=row.dataset.c,key=it.id+'|'+c;
   var a=el.dataset.a;
+  if(a==='up'||a==='down'){move(it,c,a==='up'?-1:1);return;}
   if(a==='chk'){if(el.checked)it.doneMap[c]=today();else delete it.doneMap[c];it.dirty=true;save();render();return;}
   if(a==='menu'){menuId=menuId===key?null:key;render();return;}
   menuId=null;
@@ -366,7 +431,7 @@ $('ms').onclick=function(){
 };
 $('modal').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
 $('lb').addEventListener('click',function(){this.hidden=true;});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('modal').hidden=true;$('lb').hidden=true;}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('modal').hidden=true;$('lb').hidden=true;$('pr').hidden=true;}});
 
 checkMidnight();render();
 if(secret())sync(false);
