@@ -51,6 +51,38 @@ export default {
       }
     }
 
+    // Shared filter selections: stored in the existing D1 table, no migration needed.
+    if (url.pathname === "/api/preferences") {
+      if (!env.SYNC_SECRET) return json({error:"Sync secret not configured"},503);
+      if (!(await authorized(request,env))) return json({error:"Unauthorized"},401);
+      try {
+        const id = "daily-dua-settings-v1";
+        if (request.method === "GET") {
+          const row = await env.DB.prepare("SELECT data,revision FROM dua_items WHERE id = ?").bind(id).first();
+          return json({success:true,preferences:row ? {...JSON.parse(row.data), revision:row.revision} : null});
+        }
+        if (request.method === "POST") {
+          const body = await request.json();
+          const sel=body?.sel;
+          if (!Number.isSafeInteger(body?.revision) || body.revision<0 ||
+              !sel || typeof sel!=="object" || Array.isArray(sel) ||
+              !["AM","PM","GEN"].every(c=>typeof sel[c]==="boolean")) {
+            return json({error:"Invalid preferences"},400);
+          }
+          const data=JSON.stringify({sel:{AM:sel.AM,PM:sel.PM,GEN:sel.GEN}});
+          const rev=body.revision, now=Date.now();
+          const result=rev===0 ? await env.DB.prepare(
+            "INSERT INTO dua_items (id,data,revision,deleted,updated_at) VALUES (?,?,1,0,?) ON CONFLICT(id) DO NOTHING"
+          ).bind(id,data,now).run() : await env.DB.prepare(
+            "UPDATE dua_items SET data=?, revision=revision+1, updated_at=? WHERE id=? AND revision=?"
+          ).bind(data,now,id,rev).run();
+          if (!result.meta.changes) return json({error:"Sync conflict"},409);
+          return json({success:true,revision:rev+1});
+        }
+        return json({error:"Method not allowed"},405);
+      } catch {return json({error:"Preferences operation failed"},500);}
+    }
+
     if (url.pathname === "/api/items") {
       if (!env.SYNC_SECRET) {
         return json({
@@ -65,7 +97,7 @@ export default {
       try {
         if (request.method === "GET") {
           const { results } = await env.DB.prepare(
-            "SELECT * FROM dua_items ORDER BY updated_at"
+            "SELECT * FROM dua_items WHERE id != 'daily-dua-settings-v1' ORDER BY updated_at"
           ).all();
 
           return json({
