@@ -44,7 +44,7 @@ h1{font-family:'Amiri',serif;font-size:1.35rem;margin:0;line-height:1.1}
 .act.none{opacity:.35}
 .plus{border:2px dashed var(--mark);background:none;color:var(--mark);flex:none;width:24px;height:24px;border-radius:50%;font-size:.95rem;cursor:pointer;line-height:1}
 .dots{border:0;background:none;color:var(--ink);flex:none;font-size:1.2rem;cursor:pointer;padding:0 2px;font-weight:800}
-.menu{position:absolute;right:8px;top:36px;z-index:20;background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:170px;overflow:hidden}
+.menu{position:absolute;right:8px;top:36px;z-index:20;white-space:nowrap;background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:170px;overflow:hidden}
 .menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:9px 12px;font:700 .85rem 'Nunito',sans-serif;cursor:pointer}
 .menu button:hover{background:rgba(30,136,229,.12)}
 .menu .del{color:#d32f2f}
@@ -104,6 +104,16 @@ h1{font-family:'Amiri',serif;font-size:1.35rem;margin:0;line-height:1.1}
 .irow .no{font-weight:800;color:var(--mute);width:16px;flex:none}
 .lbw{max-width:100%;text-align:center}
 .lbn{display:inline-block;max-width:100%;background:var(--bg1);color:var(--ink);font-weight:800;padding:6px 14px;border-radius:10px;margin-bottom:8px}
+.sheet input[type=time]{padding:9px;border-radius:10px;border:1px solid var(--line);font:inherit;background:var(--card);color:var(--ink);flex:1;min-width:0}
+.rrow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.vibl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;margin:12px 0}
+.vibl input{width:20px;height:20px;accent-color:var(--blue)}
+.rpop{text-align:center}
+.rpop .pnn{font-size:1.1rem;padding:6px 12px;margin:6px 0 4px}
+.rpop h2{font-size:1.6rem}
+.rbtns{display:grid;gap:8px;margin-top:14px}
+.rbtns button{border:0;border-radius:12px;padding:13px;font:800 1rem 'Nunito',sans-serif;cursor:pointer;background:var(--blue);color:#fff}
+.rbtns .sn{background:var(--off);color:var(--offink)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
 </style>
 </head>
@@ -181,6 +191,28 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <div class="btns"><button class="cancel" id="closeShare">Close</button></div>
   </div>
 </div>
+<div class="modal" id="remModal" hidden>
+  <div class="sheet">
+    <h2 id="remT">Reminders</h2>
+    <div id="remList"></div>
+    <button type="button" class="addrow" id="addRem">+ Add time</button>
+    <label class="vibl"><input type="checkbox" id="remVib"> 📳 Vibrate when reminding</label>
+    <button type="button" class="addrow" id="remPerm" hidden>🔔 Allow notifications</button>
+    <p class="sharehint" id="remNote"></p>
+    <div class="btns"><button class="cancel" id="remCancel">Cancel</button><button class="save" id="remSave">Save</button></div>
+  </div>
+</div>
+<div class="modal" id="remPop" hidden>
+  <div class="sheet rpop">
+    <h2>⏰ Dua time</h2>
+    <div class="pnn" id="rpN"></div>
+    <div class="rbtns">
+      <button id="rpDone">✓ Mark done</button>
+      <button class="sn" id="rpSnooze">Remind me in 10 min</button>
+      <button class="sn" id="rpClose">Close</button>
+    </div>
+  </div>
+</div>
 <div id="toast"></div>
 
 <script>
@@ -209,6 +241,7 @@ function load(){
 /* Convert old single-time items to the new multi-time shape */
 function norm(i){
   if(!Array.isArray(i.cats)||!i.cats.length)i.cats=[i.cat||'GEN'];
+  if(!Array.isArray(i.rems))i.rems=[];
   if(!Array.isArray(i.imgs))i.imgs=i.img?[i.img]:[];
   if(!Array.isArray(i.links))i.links=i.link?[i.link]:[];
   i.imgs=i.imgs.filter(Boolean);i.links=i.links.filter(Boolean);delete i.img;delete i.link;
@@ -256,11 +289,11 @@ function call(method,body,path){
 }
 function payload(it){
   var dm={};CATS.forEach(function(c){if(it.doneMap[c]===today())dm[c]=today();});
-  return {id:it.id,revision:it.rev||0,deleted:false,data:{ord:it.ord,name:it.name,cats:it.cats,doneMap:dm,on:it.on!==false,imgs:it.imgs,links:it.links}};
+  return {id:it.id,revision:it.rev||0,deleted:false,data:{ord:it.ord,name:it.name,cats:it.cats,doneMap:dm,on:it.on!==false,imgs:it.imgs,links:it.links,rems:it.rems||[]}};
 }
 function fromServer(r){
   var d=r.data;
-  var it={id:r.id,ord:d.ord,name:d.name,cats:d.cats,doneMap:d.doneMap,cat:d.cat,done:d.done,doneDate:d.doneDate,on:d.on!==false,imgs:d.imgs,links:d.links,img:d.img,link:d.link,rev:r.revision,dirty:false};
+  var it={id:r.id,ord:d.ord,name:d.name,cats:d.cats,doneMap:d.doneMap,cat:d.cat,done:d.done,doneDate:d.doneDate,on:d.on!==false,imgs:d.imgs,links:d.links,rems:d.rems,img:d.img,link:d.link,rev:r.revision,dirty:false};
   norm(it);
   CATS.forEach(function(c){if(it.doneMap[c]!==today())delete it.doneMap[c];});
   return it;
@@ -412,16 +445,14 @@ function render(){
     var nI=i.imgs.length,nL=i.links.length;
     var head=(k===0||vis[k-1].c!==c?'<h3 class="gh">'+({AM:'AM · Morning',PM:'PM · Evening',GEN:'General'})[c]+'</h3>':'')+'<div class="row '+c+(d?' done':'')+(i.on?'':' off')+'" data-id="'+i.id+'" data-c="'+c+'">'+
     '<input type="checkbox" class="chk" data-a="chk" aria-label="Done"'+(d?' checked':'')+(i.on?'':' disabled')+'>'+
-    '<div class="name">'+esc(i.name)+'</div>';
+    '<div class="name">'+esc(i.name)+(i.rems&&i.rems.length?' ⏰':'')+'</div>';
     if(reorder)return head+'<button class="mv" data-a="up" aria-label="Move up">▲</button><button class="mv" data-a="down" aria-label="Move down">▼</button></div>';
     var out=head+
     '<button class="act'+(nI?'':' none')+'" data-a="pic"><span>🖼️</span>'+(nI>1?'<b class="cnt">'+nI+'</b>':'')+'tap to view</button>'+
     '<button class="act'+(nL?'':' none')+'" data-a="vid"><span>▶️</span>'+(nL>1?'<b class="cnt">'+nL+'</b>':'')+'tap to play</button>'+
-    '<button class="plus" data-a="edit" aria-label="Add or remove links and pictures">+</button>'+
-    '<button class="sharebtn" data-a="share" aria-label="Share '+esc(i.name)+'">↗ Share</button>'+
     (i.on?'':'<button class="en" data-a="tog" aria-label="Enable this item">👁️ Enable</button>')+
     '<button class="dots" data-a="menu" aria-label="Options">⋮</button>'+
-    (menuId===key?'<div class="menu"><button data-a="edit">✏️ Edit</button><button data-a="tog">'+(i.on?'🙈 Disable (hide)':'👁️ Enable (show)')+'</button><button data-a="share">📤 Share</button><button class="del" data-a="del">🗑️ Delete</button></div>':'')+
+    (menuId===key?'<div class="menu"><button data-a="edit">✏️ Edit</button><button data-a="media">➕ Add / remove link or picture</button><button data-a="rem">⏰ Reminders</button><button data-a="tog">'+(i.on?'🙈 Disable (hide)':'👁️ Enable (show)')+'</button><button data-a="share">📤 Share</button><button class="del" data-a="del">🗑️ Delete</button></div>':'')+
     '</div>';
     if(nI&&openP[key+'|pic']){
       out+='<div class="pnl '+c+'" data-id="'+i.id+'" data-c="'+c+'"><div class="pnn">'+esc(i.name)+'</div>'+
@@ -504,7 +535,9 @@ $('list').addEventListener('click',function(e){
     if(it.links.length===1){if(safe(it.links[0]))window.open(it.links[0],'_blank','noopener');return;}
     openP[key+'|vid']=!openP[key+'|vid'];render();return;
   }
-  if(a==='edit'){openForm(it.id,el.classList.contains('plus'));return;}
+  if(a==='media'){openForm(it.id,true);return;}
+  if(a==='rem'){openRem(it.id);return;}
+  if(a==='edit'){openForm(it.id,false);return;}
   if(a==='tog'){it.on=!it.on;mark(it,['on']);save();render();toast(it.on?'Enabled':'Hidden from list');return;}
   if(a==='del'){if(confirm('Delete “'+it.name+'”?')){S.items=S.items.filter(function(x){return x!==it;});if(it.rev>0)S.tomb.push({id:it.id,rev:it.rev});save();}render();return;}
   if(a==='share'){share(it);return;}
@@ -642,9 +675,107 @@ $('ms').onclick=function(){
 };
 $('modal').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
 $('lb').addEventListener('click',function(){this.hidden=true;});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('modal').hidden=true;$('lb').hidden=true;$('pr').hidden=true;$('shareModal').hidden=true;}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('modal').hidden=true;$('lb').hidden=true;$('pr').hidden=true;$('shareModal').hidden=true;$('remModal').hidden=true;}});
 
-checkMidnight();render();
+/* ---------- Reminders ---------- */
+var OKEY='dailyDuaRemOpts', FKEY='dailyDuaFired';
+var remOpts=(function(){try{return Object.assign({vib:true},JSON.parse(localStorage.getItem(OKEY)||'{}'));}catch(e){return {vib:true};}})();
+var fired=(function(){try{return JSON.parse(localStorage.getItem(FKEY)||'{}');}catch(e){return {};}})();
+var remId=null, formRems=[], remQueue=[], popId=null, snoozes=[];
+function saveFired(){var td=today();Object.keys(fired).forEach(function(k){if(fired[k]!==td)delete fired[k];});try{localStorage.setItem(FKEY,JSON.stringify(fired));}catch(e){}}
+function saveOpts(){try{localStorage.setItem(OKEY,JSON.stringify(remOpts));}catch(e){}}
+function mins(t){var p=t.split(':');return (+p[0])*60+(+p[1]);}
+function nowMins(){var d=new Date();return d.getHours()*60+d.getMinutes();}
+function permNote(){
+  var n=$('remNote'),b=$('remPerm');
+  if(!('Notification' in window)){b.hidden=true;n.textContent='This browser cannot show notifications. You will still get the pop up and vibration while the app is open.';return;}
+  b.hidden=Notification.permission==='granted';
+  n.textContent=Notification.permission==='granted'?'Notifications are on. Reminders work while the app is open or running in the background. A closed app cannot send reminders.':Notification.permission==='denied'?'Notifications are blocked. Turn them on in your browser site settings. The pop up still works.':'Tap Allow notifications to get alerts even when the screen is on another app. A closed app cannot send reminders.';
+}
+function renderRem(){
+  $('remList').innerHTML=formRems.map(function(t,i){
+    return '<div class="rrow"><input type="time" data-i="'+i+'" value="'+esc(t)+'" aria-label="Reminder time '+(i+1)+'"><button type="button" class="mn" data-rm="'+i+'" aria-label="Remove time">−</button></div>';
+  }).join('')||'<p class="sharehint">No reminders yet. Tap + Add time.</p>';
+}
+function openRem(id){
+  var it=S.items.find(function(x){return x.id===id;});if(!it)return;
+  remId=id;formRems=it.rems.slice();
+  $('remT').textContent='⏰ '+it.name;
+  $('remVib').checked=!!remOpts.vib;
+  renderRem();permNote();$('remModal').hidden=false;
+}
+$('addRem').onclick=function(){formRems.push('08:00');renderRem();};
+$('remList').addEventListener('input',function(e){var i=e.target.dataset.i;if(i!==undefined)formRems[+i]=e.target.value;});
+$('remList').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;formRems.splice(+b.dataset.rm,1);renderRem();});
+$('remCancel').onclick=function(){$('remModal').hidden=true;};
+$('remModal').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
+$('remPerm').onclick=function(){
+  if(!('Notification' in window))return;
+  Notification.requestPermission().then(permNote,permNote);
+};
+$('remSave').onclick=function(){
+  var it=S.items.find(function(x){return x.id===remId;});if(!it)return;
+  var seen={},list=formRems.filter(function(t){if(!/^\d\d:\d\d$/.test(t)||seen[t])return false;seen[t]=1;return true;}).sort();
+  it.rems=list;mark(it,['rems']);
+  var td=today(),nm=nowMins();
+  list.forEach(function(t){if(mins(t)<=nm)fired[it.id+'|'+t]=td;});
+  saveFired();
+  remOpts.vib=$('remVib').checked;saveOpts();
+  if(list.length&&'Notification' in window&&Notification.permission==='default'){Notification.requestPermission();}
+  save();$('remModal').hidden=true;render();
+  toast(list.length?'Reminders saved ('+list.length+')':'Reminders cleared');
+};
+function notify(it){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  var o={body:'Time for your dua',tag:'dua-'+it.id,renotify:true,vibrate:remOpts.vib?[300,150,300,150,300]:[]};
+  try{
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
+      navigator.serviceWorker.getRegistration().then(function(r){if(r)r.showNotification(it.name,o);else new Notification(it.name,o);}).catch(function(){try{new Notification(it.name,o);}catch(e){}});
+    }else new Notification(it.name,o);
+  }catch(e){}
+}
+function pump(){
+  if(!$('remPop').hidden)return;
+  while(remQueue.length){
+    var id=remQueue.shift(),it=S.items.find(function(x){return x.id===id;});
+    if(!it||!it.on)continue;
+    popId=id;$('rpN').textContent=it.name;$('remPop').hidden=false;
+    if(remOpts.vib&&navigator.vibrate){try{navigator.vibrate([300,150,300,150,300]);}catch(e){}}
+    notify(it);
+    return;
+  }
+}
+function queueRem(id){if(remQueue.indexOf(id)<0&&popId!==id)remQueue.push(id);pump();}
+function checkReminders(){
+  var nm=nowMins(),td=today(),any=false;
+  S.items.forEach(function(i){
+    if(!i.on||!i.rems||!i.rems.length)return;
+    if(i.cats.every(function(c){return isDone(i,c);}))return;
+    i.rems.forEach(function(t){
+      var m=mins(t),k=i.id+'|'+t;
+      if(nm>=m&&nm-m<=5&&fired[k]!==td){fired[k]=td;any=true;queueRem(i.id);}
+    });
+  });
+  var now=Date.now();
+  snoozes=snoozes.filter(function(z){if(z.at<=now){queueRem(z.id);return false;}return true;});
+  if(any)saveFired();
+}
+function closePop(){$('remPop').hidden=true;popId=null;pump();}
+$('rpClose').onclick=closePop;
+$('rpDone').onclick=function(){
+  var it=S.items.find(function(x){return x.id===popId;});
+  if(it){var f=[];it.cats.forEach(function(c){if(!isDone(it,c)){it.doneMap[c]=today();f.push('doneMap.'+c);}});if(f.length){mark(it,f);save();render();}}
+  closePop();
+};
+$('rpSnooze').onclick=function(){
+  if(popId)snoozes.push({id:popId,at:Date.now()+10*60000});
+  toast('Will remind you in 10 minutes');closePop();
+};
+setInterval(checkReminders,15000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)checkReminders();});
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}}
+
+checkMidnight();render();checkReminders();
 if(secret())sync(false);
 })();
 </script>
