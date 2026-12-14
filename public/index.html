@@ -133,6 +133,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <button id="add" class="addb" aria-label="Add item">+</button>
     <span class="count" id="count"></span>
     <div class="rt">
+      <button id="data" class="rb" aria-label="Backup and copy" title="Backup / copy duas">💾</button>
       <button id="hid" class="rb" aria-label="Show hidden items" title="Show hidden items">🙈</button>
       <button id="reord" class="rb" aria-label="Reorder" title="Reorder">↕</button>
       <button id="pics" class="rb" aria-label="Read pictures" title="Read pictures">🖼️</button>
@@ -189,6 +190,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     </div>
     <p class="sharehint">Attached links are included in the text. Picture sharing uses your device's share menu where supported. Public web links will be added separately.</p>
     <div class="btns"><button class="cancel" id="closeShare">Close</button></div>
+  </div>
+</div>
+<div class="modal" id="dataModal" hidden>
+  <div class="sheet">
+    <h2>Copy of my duas</h2>
+    <p class="sharehint">Export saves all duas, links, pictures and reminder times into one file. Give that file to a friend. When they import it into their own copy of the app, their changes stay on their device and never touch yours.</p>
+    <div class="shareactions">
+      <button id="expSave">⬇ Save file</button>
+      <button id="expSend">📤 Send file</button>
+    </div>
+    <label for="impFile">Import a file</label>
+    <input type="file" id="impFile" accept=".json,application/json" style="width:100%">
+    <label class="vibl"><input type="checkbox" id="impReplace"> Replace my whole list (otherwise duas are added)</label>
+    <p class="sharehint" id="dataNote"></p>
+    <div class="btns"><button class="cancel" id="dataClose">Close</button></div>
   </div>
 </div>
 <div class="modal" id="remModal" hidden>
@@ -675,7 +691,68 @@ $('ms').onclick=function(){
 };
 $('modal').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
 $('lb').addEventListener('click',function(){this.hidden=true;});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('modal').hidden=true;$('lb').hidden=true;$('pr').hidden=true;$('shareModal').hidden=true;$('remModal').hidden=true;}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('modal').hidden=true;$('lb').hidden=true;$('pr').hidden=true;$('shareModal').hidden=true;$('remModal').hidden=true;$('dataModal').hidden=true;}});
+
+/* ---------- Export / import ---------- */
+function exportJSON(){
+  sortItems();
+  return JSON.stringify({app:'daily-dua',version:1,exported:new Date().toISOString(),items:S.items.map(function(i){
+    return {name:i.name,cats:i.cats,on:i.on!==false,imgs:i.imgs,links:i.links,rems:i.rems||[]};
+  })});
+}
+function exportFile(){
+  var d=new Date(),ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  return new File([exportJSON()],'daily-dua-'+ds+'.json',{type:'application/json'});
+}
+$('data').onclick=function(){$('dataNote').textContent=S.items.length+' duas ready to export.';$('impFile').value='';$('dataModal').hidden=false;};
+$('dataClose').onclick=function(){$('dataModal').hidden=true;};
+$('dataModal').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
+$('expSave').onclick=function(){
+  var f=exportFile(),a=document.createElement('a');
+  a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  toast('File saved');
+};
+$('expSend').onclick=function(){
+  var f=exportFile();
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+    navigator.share({files:[f],title:'My Daily Dua list'}).catch(function(e){if(e.name!=='AbortError')toast('Use Save file instead');});
+  }else toast('Sending files is not supported here. Use Save file.');
+};
+$('impFile').onchange=function(){
+  var f=this.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var data;try{data=JSON.parse(r.result);}catch(e){toast('That is not a valid file');return;}
+    if(!data||data.app!=='daily-dua'||!Array.isArray(data.items)){toast('That is not a Daily Dua file');return;}
+    var rep=$('impReplace').checked;
+    var list=data.items.filter(function(x){return x&&typeof x.name==='string'&&x.name.trim();});
+    if(!list.length){toast('No duas found in the file');return;}
+    if(rep&&!confirm('Replace your whole list with '+list.length+' duas from this file?'))return;
+    if(rep){S.items.forEach(function(i){if(i.rev>0)S.tomb.push({id:i.id,rev:i.rev});});S.items=[];}
+    var base=S.items.reduce(function(m,i){return Math.max(m,typeof i.ord==='number'?i.ord:-1);},-1)+1;
+    var have={};S.items.forEach(function(i){have[i.name.trim().toLowerCase()+'|'+i.cats.slice().sort().join()]=1;});
+    var added=0,skipped=0;
+    list.forEach(function(x,n){
+      var it=norm({id:uid(),ord:base+n,name:x.name.trim(),cats:(Array.isArray(x.cats)?x.cats:[]).filter(function(c){return CATS.indexOf(c)>-1;}),
+        doneMap:{},on:x.on!==false,
+        imgs:(Array.isArray(x.imgs)?x.imgs:[]).filter(function(m){return typeof m==='string'&&/^(data:image\/|https?:\/\/)/i.test(m);}),
+        links:(Array.isArray(x.links)?x.links:[]).filter(function(u){return typeof u==='string'&&safe(u);}),
+        rems:(Array.isArray(x.rems)?x.rems:[]).filter(function(t){return /^\d\d:\d\d$/.test(t);}),
+        rev:0,dirty:true});
+      var k=it.name.toLowerCase()+'|'+it.cats.slice().sort().join();
+      if(have[k]){skipped++;return;}
+      have[k]=1;S.items.push(it);added++;
+    });
+    S.sel={AM:true,PM:true,GEN:true};
+    changePreferences();save();render();
+    $('dataModal').hidden=true;
+    toast('Added '+added+' dua'+(added===1?'':'s')+(skipped?' ('+skipped+' already there)':''));
+  };
+  r.onerror=function(){toast('Could not read the file');};
+  r.readAsText(f);
+  this.value='';
+};
 
 /* ---------- Reminders ---------- */
 var OKEY='dailyDuaRemOpts', FKEY='dailyDuaFired';
