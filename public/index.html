@@ -395,6 +395,12 @@ html body .menu .sty{display:flex;gap:4px;padding:5px 7px 0}
 html body .menu .sty button{flex:1;text-align:center;justify-content:center;padding:8px 6px;border:1px solid #c9a24e;border-radius:9px;background:none;color:#fbf3d8;font:800 .8rem Nunito,sans-serif;min-height:0;width:auto}
 html body .menu .sty button.on{background:#e3c15f;color:#08361f}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@700&family=Lateef:wght@700&family=Lora:wght@700&family=Merriweather:wght@700&family=Montserrat:wght@700&family=Noto+Naskh+Arabic:wght@700&family=Playfair+Display:wght@700&family=Poppins:wght@700&family=Reem+Kufi:wght@700&family=Scheherazade+New:wght@700&family=Tajawal:wght@700&display=swap">
+<style>
+html body .menu .fonts{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px 7px}
+html body .menu .fonts button{width:auto;min-height:0;text-align:center;justify-content:center;padding:6px 4px;border:1px solid #c9a24e;border-radius:9px;background:none;color:#fbf3d8;font-size:1rem;font-weight:700;line-height:1.5}
+html body .menu .fonts button.on{background:#e3c15f;color:#08361f}
+</style>
 </head>
 <body>
 <main>
@@ -761,7 +767,7 @@ function render(){
     (i.on?'':'<button class="en" data-a="tog" aria-label="Enable this item">👁️ Enable</button>')+
     '<button class="dots" data-a="menu" aria-label="Options">⋮</button>'+
     (popKey===key?'<div class="popbar"><button data-a="pic">🖼️<small>Picture</small></button><button data-a="vid">▶️<small>Play</small></button><button data-a="media">📎<small>Attach</small></button><button data-a="rem">⏰<small>Reminder</small></button></div>':'')+
-    (menuId===key?'<div class="menu"><div class="sty"><button type="button" data-s="auto">Auto</button><button type="button" data-s="left">Left</button><button type="button" data-s="center">Middle</button><button type="button" data-s="right">Right</button></div><div class="sty"><button type="button" data-s="down">A−</button><button type="button" data-s="reset">Normal</button><button type="button" data-s="up">A+</button></div><button data-a="edit">✏️ Edit</button><button data-a="media">➕ Add / remove link or picture</button><button data-a="rem">⏰ Reminders</button><button data-a="tog">'+(i.on?'🙈 Disable (hide)':'👁️ Enable (show)')+'</button><button data-a="share">📤 Share</button><button class="del" data-a="del">🗑️ Delete</button></div>':'')+
+    (menuId===key?'<div class="menu"><div class="sty"><button type="button" data-s="auto">Auto</button><button type="button" data-s="left">Left</button><button type="button" data-s="center">Middle</button><button type="button" data-s="right">Right</button></div><div class="sty"><button type="button" data-s="down">A−</button><button type="button" data-s="reset">Normal</button><button type="button" data-s="up">A+</button></div><div class="sty"><button type="button" data-s="fonts">🔤 Choose font</button></div><button data-a="edit">✏️ Edit</button><button data-a="media">➕ Add / remove link or picture</button><button data-a="rem">⏰ Reminders</button><button data-a="tog">'+(i.on?'🙈 Disable (hide)':'👁️ Enable (show)')+'</button><button data-a="share">📤 Share</button><button class="del" data-a="del">🗑️ Delete</button></div>':'')+
     '</div>';
     if(nI&&openP[key+'|pic']){
       out+='<div class="pnl '+c+'" data-id="'+i.id+'" data-c="'+c+'"><div class="pnn">'+esc(i.name)+'</div>'+
@@ -1256,10 +1262,27 @@ if(secret())sync(false);
       n.style.textAlign=o.al||(rtl?'right':'left');
       n.style.fontSize='';
       if(o.k&&o.k!==1)n.style.fontSize=(parseFloat(getComputedStyle(n).fontSize)*o.k)+'px';
+      n.style.fontFamily=o.f?"'"+o.f+"',serif":'';
+      var m=r.querySelector('.menu .fonts');
+      if(m)m.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-font')||'')===(o.f||''));});
       r.querySelectorAll('.sty [data-s]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-s')===(o.al||'auto'));});
     });
   }
+  var AR=['Amiri','Noto Naskh Arabic','Scheherazade New','Cairo','Tajawal','Reem Kufi','Aref Ruqaa','Lateef'],
+      EN=['Nunito','Poppins','Montserrat','Merriweather','Lora','Playfair Display'];
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(x){}apply();}
   list.addEventListener('click',function(e){
+    var fb=e.target.closest('[data-font]');
+    if(fb){e.stopPropagation();var fid=fb.closest('.row').getAttribute('data-id');(st[fid]||(st[fid]={})).f=fb.getAttribute('data-font');save();return;}
+    var pick=e.target.closest('[data-s="fonts"]');
+    if(pick){
+      e.stopPropagation();
+      var row=pick.closest('.row'),had=row.querySelector('.fonts');
+      if(had){had.remove();return;}
+      var ar=row.querySelector('.name').dir==='rtl',box=document.createElement('div');box.className='fonts';
+      (ar?AR:EN).forEach(function(f){var x=document.createElement('button');x.type='button';x.setAttribute('data-font',f);x.style.fontFamily="'"+f+"',serif";x.textContent=ar?'بِسْمِ اللَّه':f;x.title=f;box.appendChild(x);});
+      pick.parentNode.after(box);apply();box.scrollIntoView({block:'nearest'});return;
+    }
     var b=e.target.closest('[data-s]');if(!b)return;
     e.stopPropagation();
     var id=b.closest('.row').getAttribute('data-id'),o=st[id]||(st[id]={}),s=b.getAttribute('data-s');
