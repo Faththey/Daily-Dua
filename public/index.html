@@ -228,8 +228,8 @@ html body .row.wide .menu{top:40px}
 /* Half circle tick on the left edge; red with a line through the name when done */
 html body .row.wide{padding-left:0}
 html body .row.wide .chk,html body .row.wide .chk:checked{width:24px;height:48px;margin:0;align-self:center;border:2px solid #f6e08a;border-left:0;border-radius:0 48px 48px 0;background:rgba(0,0,0,.28);filter:drop-shadow(0 0 4px rgba(246,214,110,.6))}
-html body .row.wide .chk:checked{background:#e53935;border-color:#ff8a80;filter:drop-shadow(0 0 6px rgba(255,80,70,.85))}
-html body .row.wide.done .name{text-decoration:line-through;text-decoration-color:#ff4d45;text-decoration-thickness:3px}
+html body .row.wide .chk:checked{background:radial-gradient(ellipse 40% 22% at 38% 26%,rgba(255,255,255,.95),rgba(255,255,255,0) 100%),linear-gradient(150deg,#fff6c0 0%,#f3d780 25%,#c99a2e 55%,#f9e48f 78%,#a9791a 100%);border-color:#fff3b0;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),inset -2px -3px 6px rgba(122,80,0,.55);filter:drop-shadow(0 0 7px rgba(255,220,100,.85))}
+html body .row.wide.done .name{text-decoration:line-through;text-decoration-color:rgba(255,224,130,.55);text-decoration-thickness:2px}
 
 /* Slim rows with very small icons */
 html body .row.wide{gap:0 4px;padding:3px 4px 1px 0;margin-bottom:3px;border-radius:12px}
@@ -249,6 +249,14 @@ html body .popbar button{width:62px;height:58px;border:0;border-radius:12px;back
 html body .popbar small{display:block;font:800 .6rem 'Nunito',sans-serif;margin-top:2px}
 @keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 html body .row.wide .rtag b{font-size:.74rem;color:#fff}
+
+/* Three section colours: warm morning, dark blue evening, green general */
+html body .row.wide.AM:not(.done){background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 52%) padding-box,linear-gradient(180deg,#8a6a2a,#5c4516) padding-box,linear-gradient(135deg,#fff6c0,#d4a93c 26%,#8a6416 50%,#f6e08a 75%,#c99a2e) border-box}
+html body .row.wide.AM .name{background:rgba(255,255,255,.09);color:#fff2c2}
+html body .row.wide.PM:not(.done){background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 52%) padding-box,linear-gradient(180deg,#0b3a30,#031c17) padding-box,linear-gradient(135deg,#fff6c0,#d4a93c 26%,#8a6416 50%,#f6e08a 75%,#c99a2e) border-box}
+html body .row.wide.PM .name{background:rgba(255,255,255,.09);color:#fff2c2}
+html body .row.wide.GEN:not(.done){background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 52%) padding-box,linear-gradient(180deg,#1d7a52,#0d4a31) padding-box,linear-gradient(135deg,#fff6c0,#d4a93c 26%,#8a6416 50%,#f6e08a 75%,#c99a2e) border-box}
+html body .row.wide.GEN .name{background:rgba(255,255,255,.09);color:#fff2c2}
 </style>
 </head>
 <body>
