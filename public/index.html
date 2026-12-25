@@ -1262,7 +1262,7 @@ if(secret())sync(false);
       n.style.textAlign=o.al||(rtl?'right':'left');
       n.style.fontSize='';
       if(o.k&&o.k!==1)n.style.fontSize=(parseFloat(getComputedStyle(n).fontSize)*o.k)+'px';
-      n.style.fontFamily=o.f?"'"+o.f+"',serif":'';
+      n.style.fontFamily=o.f?"'"+o.f+"',serif":(rtl?'':'Nunito,sans-serif');
       var m=r.querySelector('.menu .fonts');
       if(m)m.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-font')||'')===(o.f||''));});
       r.querySelectorAll('.sty [data-s]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-s')===(o.al||'auto'));});
