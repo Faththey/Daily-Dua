@@ -516,6 +516,7 @@ function sync(manual){
       if(!r.data||!r.data.name)return;
       if(tomb){tomb.rev=r.revision;return;}
       if(!loc){S.items.push(fromServer(r));return;}
+      if(!Array.isArray(r.data.rems))r.data.rems=loc.rems; // server copy has no reminders: keep this device's
       if(loc.dirty){S.items[S.items.indexOf(loc)]=mergePending(loc,r);}
       else if(r.revision>(loc.rev||0)){S.items[S.items.indexOf(loc)]=fromServer(r);}
     });
