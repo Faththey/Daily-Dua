@@ -251,12 +251,71 @@ html body .popbar small{display:block;font:800 .6rem 'Nunito',sans-serif;margin-
 html body .row.wide .rtag b{font-size:.74rem;color:#fff}
 
 /* Three section colours: warm morning, dark blue evening, green general */
-html body .row.wide.AM:not(.done){background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 52%) padding-box,linear-gradient(180deg,#8a6a2a,#5c4516) padding-box,linear-gradient(135deg,#fff6c0,#d4a93c 26%,#8a6416 50%,#f6e08a 75%,#c99a2e) border-box}
+html body .row.wide.AM:not(.done){background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 52%) padding-box,linear-gradient(180deg,#1b4b45,#0f3631) padding-box,linear-gradient(135deg,#fff6c0,#d4a93c 26%,#8a6416 50%,#f6e08a 75%,#c99a2e) border-box}
 html body .row.wide.AM .name{background:rgba(255,255,255,.09);color:#fff2c2}
 html body .row.wide.PM:not(.done){background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 52%) padding-box,linear-gradient(180deg,#0b3a30,#031c17) padding-box,linear-gradient(135deg,#fff6c0,#d4a93c 26%,#8a6416 50%,#f6e08a 75%,#c99a2e) border-box}
 html body .row.wide.PM .name{background:rgba(255,255,255,.09);color:#fff2c2}
 html body .row.wide.GEN:not(.done){background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 52%) padding-box,linear-gradient(180deg,#1d7a52,#0d4a31) padding-box,linear-gradient(135deg,#fff6c0,#d4a93c 26%,#8a6416 50%,#f6e08a 75%,#c99a2e) border-box}
 html body .row.wide.GEN .name{background:rgba(255,255,255,.09);color:#fff2c2}
+
+/* Heading and buttons stay put; only the list scrolls, so the gold border stays still */
+html,html body{height:100%;min-height:0;overflow:hidden;overscroll-behavior:none}
+html body main{display:flex;flex-direction:column;height:100vh;height:100dvh;box-sizing:border-box;padding-bottom:22px}
+html body main>.head,html body main>.tools{flex:none}
+html body #list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 2px 60px}
+html body #list>.gh:first-child+.row .popbar{bottom:auto;top:24px}
+
+/* Three letter sizes, chosen with the Aa button */
+html body .row.wide .name{font-size:1.12rem}
+html body .row.wide .rtag{font-size:.76rem}
+html body .row.wide .rtag b{font-size:.84rem}
+html body.fs-s .row.wide .name{font-size:.92rem}
+html body.fs-s .row.wide .rtag{font-size:.68rem}
+html body.fs-s .row.wide .rtag b{font-size:.76rem}
+html body.fs-l .row.wide .name{font-size:1.4rem;line-height:1.45}
+html body.fs-l .row.wide .rtag{font-size:.84rem}
+html body.fs-l .row.wide .rtag b{font-size:.94rem}
+html body .tools{gap:4px}
+html body .tools .rt{gap:3px}
+html body .tools .rt .rb{width:auto;min-width:30px;flex:0 1 34px;padding-left:0;padding-right:0}
+
+/* The name gets the whole row; picture, play and attach live in the three-dot menu */
+html body .row.wide{grid-template-columns:auto minmax(0,1fr) auto;gap:0 2px;padding:3px 2px 3px 0}
+html body .row.wide .name{grid-column:2;grid-row:1;padding:9px 4px;font-size:1.3rem;line-height:1.45}
+html body .row.wide .dots{grid-column:3;grid-row:1/3;min-width:22px}
+html body .row.wide .rtag{grid-column:2;grid-row:2;justify-self:center}
+html body .row.wide .en{grid-column:2;grid-row:2}
+html body.fs-s .row.wide .name{font-size:1.05rem}
+html body.fs-l .row.wide .name{font-size:1.65rem}
+
+/* Picture over play, stacked at the right edge beside the dots */
+html body .row.wide{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:minmax(30px,auto) minmax(30px,auto);padding:2px 0 2px 0}
+html body .row.wide .name{grid-row:1/3;align-self:center}
+html body .row.wide .name:has(~.rtag),html body .row.wide .name:has(~.en){grid-row:1}
+html body .row.wide .dots{grid-column:4;grid-row:1/3;min-width:28px;font-size:1.8rem;font-weight:900;color:#f6e08a}
+html body .row.wide .mi{grid-column:3;position:relative;width:34px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+html body .row.wide .mi.mp{grid-row:1}
+html body .row.wide .mi.mv2{grid-row:2}
+html body .row.wide .mi svg{width:22px;height:22px;fill:none;stroke:#f6e08a;stroke-width:2.4;stroke-linejoin:round}
+html body .row.wide .mi b{position:absolute;right:0;top:0;font:800 .6rem 'Nunito',sans-serif;color:#fff}
+
+/* Slim half circle corner to corner; icons hug the dots; times sit on the bottom edge */
+html body .row.wide{padding:2px 0;gap:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+html body .row.wide .chk,html body .row.wide .chk:checked{grid-column:1;grid-row:1/3;width:11px;height:auto;align-self:stretch;margin:0;border-radius:0 100% 100% 0 / 0 50% 50% 0;pointer-events:none}
+html body .row.wide .name,html body .row.wide .name:has(~.rtag){grid-row:1/3;margin:0 0 0 4px;padding:7px 4px}
+html body .row.wide .name:has(~.rtag){padding:3px 4px 15px}
+html body .row.wide .mi{width:26px}
+html body .row.wide .mi svg{width:20px;height:20px}
+html body .row.wide .dots{min-width:20px;width:20px;padding:0}
+html body .row.wide .rtag{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);grid-column:auto;grid-row:auto;height:14px;line-height:14px;font-size:.66rem;max-width:80%;z-index:1}
+html body .row.wide .rtag b,html body.fs-l .row.wide .rtag b{font-size:.7rem}
+html body.fs-l .row.wide .rtag{font-size:.7rem}
+
+/* Square and triangle right against the dots, dots on the very edge */
+html body .row.wide .mi{width:22px;justify-items:end;margin-right:-2px}
+html body .row.wide .mi b{right:-5px}
+html body .row.wide .dots{width:14px;min-width:14px;margin:0;display:grid;place-items:center;overflow:visible}
+html body .row.wide{padding-right:5px}
 </style>
 </head>
 <body>
@@ -275,6 +334,7 @@ html body .row.wide.GEN .name{background:rgba(255,255,255,.09);color:#fff2c2}
     <button id="add" class="addb" aria-label="Add item">+</button>
     <span class="count" id="count"></span>
     <div class="rt">
+      <button id="fs" class="rb" aria-label="Letter size" title="Letter size">Aa</button>
       <button id="data" class="rb" aria-label="Backup and copy" title="Backup / copy duas">💾</button>
       <button id="hid" class="rb" aria-label="Show hidden items" title="Show hidden items">🙈</button>
       <button id="reord" class="rb" aria-label="Reorder" title="Reorder">↕</button>
@@ -617,9 +677,8 @@ function render(){
     var bell=('Notification' in window)&&Notification.permission==='granted';
     var out=head+
     (i.rems&&i.rems.length?'<button class="rtag" data-a="rem" aria-label="Reminders '+esc(i.rems.join(', '))+(bell?', notifications on':', notifications off')+'">'+(bell?'🔔':'🔕')+' '+remShort(i.rems)+'</button>':'')+
-    '<button class="act'+(nI?'':' none')+'" data-a="pic"><span>🖼️</span>'+(nI>1?'<b class="cnt">'+nI+'</b>':'')+'tap to view</button>'+
-    '<button class="act'+(nL?'':' none')+'" data-a="vid"><span>▶️</span>'+(nL>1?'<b class="cnt">'+nL+'</b>':'')+'tap to play</button>'+
-    '<button class="act att" data-a="media" aria-label="Attach link or picture" title="Attach link or picture"><span>📎</span></button>'+
+    (nI?'<button class="mi mp" data-a="pic" aria-label="Picture"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4.5 18 5-5 3.5 3.5 3-3 4 4"/></svg>'+(nI>1?'<b>'+nI+'</b>':'')+'</button>':'')+
+    (nL?'<button class="mi mv2" data-a="vid" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z"/></svg>'+(nL>1?'<b>'+nL+'</b>':'')+'</button>':'')+
     (i.on?'':'<button class="en" data-a="tog" aria-label="Enable this item">👁️ Enable</button>')+
     '<button class="dots" data-a="menu" aria-label="Options">⋮</button>'+
     (popKey===key?'<div class="popbar"><button data-a="pic">🖼️<small>Picture</small></button><button data-a="vid">▶️<small>Play</small></button><button data-a="media">📎<small>Attach</small></button><button data-a="rem">⏰<small>Reminder</small></button></div>':'')+
@@ -681,6 +740,34 @@ $('hid').onclick=function(){
 };
 
 /* Filters */
+/* Letter size: Small, Medium, Large. Remembered on this device. */
+var FS=[['fs-s','Small'],['','Medium'],['fs-l','Large']],fsNow=1;
+try{var fv=parseInt(localStorage.getItem('dailyDuaFont'),10);if(fv>=0&&fv<3)fsNow=fv;}catch(e){}
+function applyFs(){document.body.classList.remove('fs-s','fs-l');if(FS[fsNow][0])document.body.classList.add(FS[fsNow][0]);}
+applyFs();
+document.getElementById('fs').onclick=function(){fsNow=(fsNow+1)%3;applyFs();try{localStorage.setItem('dailyDuaFont',fsNow);}catch(e){}toast(FS[fsNow][1]+' letters');};
+
+/* Mark a dua done: double tap the row, or swipe it sideways */
+(function(){
+  var list=document.getElementById('list'),start=null,last={k:'',t:0};
+  function rowOf(e){
+    if(e.target.closest('button,a,.menu,.popbar,img,iframe'))return null;
+    return e.target.closest('.row.wide');
+  }
+  function key(r){return r.getAttribute('data-id')+'|'+r.getAttribute('data-c');}
+  function toggle(r){var c=r.querySelector('.chk');if(c&&!c.disabled){c.click();if(navigator.vibrate)navigator.vibrate(20);}}
+  list.addEventListener('pointerdown',function(e){var r=rowOf(e);start=r?{k:key(r),x:e.clientX,y:e.clientY}:null;});
+  list.addEventListener('pointercancel',function(){start=null;});
+  list.addEventListener('pointerup',function(e){
+    var r=rowOf(e),s0=start;start=null;
+    if(!r||!s0||s0.k!==key(r))return;
+    var dx=Math.abs(e.clientX-s0.x),dy=Math.abs(e.clientY-s0.y),now=Date.now();
+    if(dx>60&&dy<40){last.k='';toggle(r);return;}
+    if(dx>10||dy>10)return;
+    if(last.k===s0.k&&now-last.t<400){last.k='';toggle(r);}else last={k:s0.k,t:now};
+  });
+})();
+
 document.querySelector('.bar').addEventListener('click',function(e){
   var b=e.target.closest('.f');if(!b)return;var f=b.dataset.f;
   if(f==='ALL'){var v=!allOn();CATS.forEach(function(c){S.sel[c]=v;});}
@@ -706,8 +793,10 @@ $('list').addEventListener('click',function(e){
   if(a==='up'||a==='down'){move(it,c,a==='up'?-1:1);return;}
   if(a==='chk'){if(el.checked)it.doneMap[c]=today();else delete it.doneMap[c];mark(it,['doneMap.'+c]);save();render();return;}
   /* first touch on a small icon pops the big buttons */
-  if(el.matches('.act,.att,.rtag')){popKey=popKey===key?null:key;menuId=null;render();return;}
+  if(el.matches('.act,.att')){popKey=popKey===key?null:key;menuId=null;render();return;}
   var had=popKey;popKey=null;if(had)render();
+  if(a!=='menu'&&el.closest('.menu'))menuId=null;
+  if(a==='menu')setTimeout(function(){var m=document.querySelector('.menu');if(m)m.scrollIntoView({block:'nearest'});},0);
   if(a==='menu'){menuId=menuId===key?null:key;render();return;}
   menuId=null;
   if(a==='zoom'){var src0=it.imgs[+el.dataset.i];if(src0){$('lbi').src=src0;$('lbn').textContent=it.name;$('lb').hidden=false;}return;}
