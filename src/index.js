@@ -165,7 +165,9 @@ export default {
                   !/^\d{4}-\d{1,2}-\d{1,2}$/.test(date)) ||
                 !Array.isArray(data.imgs) || !data.imgs.every(validImage) ||
                 !Array.isArray(data.links) || !data.links.every(validLink) ||
-                (data.ord != null && !Number.isFinite(data.ord))) {
+                (data.ord != null && !Number.isFinite(data.ord)) ||
+                (data.rems != null && (!Array.isArray(data.rems) ||
+                  !data.rems.every(t => typeof t === "string" && /^\d\d:\d\d$/.test(t))))) {
               return json({ error: "Invalid item data" }, 400);
             }
 
@@ -179,6 +181,7 @@ export default {
               links: data.links
             };
             if (data.ord != null) item.ord = data.ord;
+            if (data.rems != null) item.rems = data.rems;
           }
           const payload = JSON.stringify(item);
 
