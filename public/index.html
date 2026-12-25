@@ -317,16 +317,94 @@ html body .row.wide .mi b{right:-5px}
 html body .row.wide .dots{width:14px;min-width:14px;margin:0;display:grid;place-items:center;overflow:visible}
 html body .row.wide{padding-right:5px}
 </style>
+
+<style>
+/* Cream and green look, from his picture */
+html body{background:#06321f}
+html body main{background:linear-gradient(#0b4a2d,#05301e);padding:8px 8px 8px;border:2px solid #c9a24e;border-radius:22px;box-shadow:inset 0 0 0 3px #06321f,inset 0 0 0 4px #8d7434}
+html body main::before,html body main::after{display:none}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-4px}
+html body main>.head{display:flex;flex-wrap:wrap;justify-content:center;position:relative;margin:0 0 6px;gap:6px}
+.head .lan{position:absolute;top:-4px;width:18px;height:42px;filter:drop-shadow(0 0 6px #ffcf6a)}
+.head .lan.l1{left:8px;top:6px}.head .lan.l2{left:30px;top:-6px}
+.brand{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:2px 58px 0 50px}
+.brand .logo{width:40px;height:30px;flex:none}
+html body .brand h1{font:800 1.45rem Georgia,serif;color:#fbf3d8;margin:0;white-space:nowrap;background:none;-webkit-text-fill-color:#fbf3d8;text-shadow:none}
+.brand .tag{margin:0;font-size:.62rem;color:#e9e0bd;white-space:nowrap}
+.topr{position:absolute;right:2px;top:4px;display:flex;gap:4px}
+.topr button{width:29px;height:29px;border-radius:50%;border:1px solid #c9a24e;background:#0a3f27;color:#fbf3d8;display:grid;place-items:center;padding:0}
+.topr .ic{width:16px;height:16px}
+.datep{display:flex;gap:8px;align-items:center;justify-content:center;border:1px solid #7f9a52;border-radius:20px;padding:3px 22px;color:#fbf3d8;background:#07341f}
+.datep .ic{width:15px;height:15px}
+html body .datep .sub{margin:0;color:#fbf3d8;font-size:.78rem;font-weight:800;opacity:1}
+#q{width:100%;padding:8px 14px;border-radius:20px;border:2px solid #c9a24e;background:#fbf7e8;color:#08361f;font:700 1rem Nunito,sans-serif}
+#q[hidden]{display:none}
+html body .head .bar{display:flex;width:100%;gap:5px;flex-wrap:nowrap}
+html body .head .bar .f,html body .head .bar .f.on{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:3px;height:32px;padding:0 4px;border-radius:18px;font:800 .74rem Nunito,sans-serif;white-space:nowrap;background:#f1eedc;color:#08361f;border:1px solid #cfc7a3;box-shadow:none;text-shadow:none}
+html body .head .bar .f.on{background:#10633a;color:#fff;border:2px solid #e3c15f}
+.bar .ic{width:15px;height:15px}
+.bar .f.on .ic{color:#ffd45c}
+html body .tools .addb,html body .tools .rt .rb,html body .tools .rt .rb.on{background:#f4f1e0;color:#08361f;border:1px solid #cfc7a3;border-radius:16px;box-shadow:none;height:29px;min-height:0;text-shadow:none}
+html body .tools .addb{width:44px;font-size:1.5rem;line-height:1}
+html body .tools .rt .rb.on{background:#e3c15f}
+html body .tools .count{color:#fbf3d8;font-size:.72rem;white-space:nowrap}
+.tools .count::before{content:'✓';display:inline-grid;place-items:center;width:12px;height:12px;border:1.5px solid #fbf3d8;border-radius:50%;font-size:.55rem;margin-right:3px}
+.tools .rb .ic{width:17px;height:17px}
+.hands{filter:grayscale(1) brightness(.35);font-size:.95rem}
+html body #list{padding:0 2px 10px}
+/* thick gold divider between the AM, PM and General parts */
+html body #list .gh{display:flex;align-items:center;gap:8px;color:#f1d27a;font:800 .82rem Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:12px 0 7px;white-space:nowrap}
+html body #list .gh::before{content:none}
+html body #list .gh::after{content:'';flex:1;height:5px;border-radius:3px;background:linear-gradient(90deg,#b88a2a,#ffe08a,#b88a2a)}
+html body #list .row.wide,html body #list .row.wide.AM,html body #list .row.wide.PM,html body #list .row.wide.GEN{background:#fbf7e8;border:2px solid #e0c268;border-radius:16px;box-shadow:inset 0 0 0 1.5px #10633a;margin:0 0 6px;padding-right:5px}
+html body #list .row.wide .chk,html body #list .row.wide .chk:checked{width:9px;margin:7px 0 7px 6px;border:0;border-radius:6px;background:#d9a52b;box-shadow:none;opacity:1}
+html body #list .row.wide .chk:checked{background:#12803f}
+html body #list .row.wide .chk::before,html body #list .row.wide .chk::after{display:none}
+html body #list .row.wide .name{background:none;border:0;box-shadow:none;color:#08361f;text-shadow:none;font-family:Amiri,'Nunito',serif;font-weight:700}
+html body #list .row.wide.done .name{color:#7d8a7f;text-decoration-color:#c9982a}
+html body #list .row.wide.done{background:#e9e4cf}
+html body #list .row.wide .dots{color:#08361f}
+html body #list .row.wide .mi{width:28px;justify-items:center}
+html body #list .row.wide .mi svg{width:23px;height:23px;stroke:#08361f;stroke-width:2.2}
+html body #list .row.wide .mi.mp svg rect{fill:#08361f}
+html body #list .row.wide .mi.mp svg circle,html body #list .row.wide .mi.mp svg path{stroke:#fbf7e8;fill:#fbf7e8}
+html body #list .row.wide .mi.mp svg path{fill:none}
+html body #list .row.wide .mi.mv2 svg{border:2.200px solid #08361f;border-radius:50%;padding:4px;box-sizing:border-box}
+html body #list .row.wide .mi.mv2 svg path{fill:#08361f;stroke:none}
+html body #list .row.wide .mi b{color:#08361f}
+html body #list .row.wide .rtag,html body #list .row.wide .rtag b{color:#7a5a10;background:none;border:0;box-shadow:none;text-shadow:none}
+.nav{flex:none;display:flex;gap:2px;padding:5px;border:2px solid #c9a24e;border-radius:22px;background:#06321f}
+.nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0 4px;background:none;border:1px solid transparent;border-radius:14px;color:#fbf3d8}
+.nav button.on{background:#0f5a35;border-color:#e3c15f}
+.nav button.on .ic{color:#f1d27a}
+.nav small{font:700 .6rem Nunito,sans-serif;white-space:nowrap}
+html::before,html::after,html body::after{display:none!important}
+html body .head .bar .f:not(.on){background:#f4f1e0;color:#08361f;border:1px solid #cfc7a3;box-shadow:none}
+html body .bar .f:not(.on) .ic{color:#08361f}
+html body main .tools .addb,html body main .tools .rt .rb{background:#f4f1e0!important;color:#08361f!important;border:1px solid #cfc7a3!important;border-radius:15px!important;box-shadow:none!important;text-shadow:none!important}
+html body main .tools .rt .rb.on{background:#e3c15f!important}
+html body #list .row.wide .name{font-size:1.6rem;line-height:1.6}
+html body.fs-s #list .row.wide .name{font-size:1.25rem}
+html body.fs-l #list .row.wide .name{font-size:2rem}
+html body #list .row.wide .name:has(~.rtag){line-height:1.45}
+html body #list .row.wide{padding-right:9px}
+html body #list .row.wide .dots{width:16px;min-width:16px;font-size:1.7rem}
+</style>
+<style>
+html body .menu .sty{display:flex;gap:4px;padding:5px 7px 0}
+html body .menu .sty button{flex:1;text-align:center;justify-content:center;padding:8px 6px;border:1px solid #c9a24e;border-radius:9px;background:none;color:#fbf3d8;font:800 .8rem Nunito,sans-serif;min-height:0;width:auto}
+html body .menu .sty button.on{background:#e3c15f;color:#08361f}
+</style>
 </head>
 <body>
 <main>
   <header class="head">
-    <div><h1>Daily Dua</h1><p class="sub" id="date"></p></div>
+    <svg class="lan l1" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 0v14" stroke="#d9b45a" stroke-width="1.5"/><path d="M15 13 7 24h16Z" fill="#e8c567"/><rect x="7" y="24" width="16" height="28" rx="2" fill="#ffd778" stroke="#c89b3c" stroke-width="2.5"/><path d="M12 25v26M18 25v26" stroke="#a97c24" stroke-width="1.5"/><path d="M5 52h20l-5 7h-10Z" fill="#e8c567"/><circle cx="15" cy="63" r="3" fill="#e8c567"/></svg><svg class="lan l2" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 0v14" stroke="#d9b45a" stroke-width="1.5"/><path d="M15 13 7 24h16Z" fill="#e8c567"/><rect x="7" y="24" width="16" height="28" rx="2" fill="#ffd778" stroke="#c89b3c" stroke-width="2.5"/><path d="M12 25v26M18 25v26" stroke="#a97c24" stroke-width="1.5"/><path d="M5 52h20l-5 7h-10Z" fill="#e8c567"/><circle cx="15" cy="63" r="3" fill="#e8c567"/></svg><div class="brand"><svg class="logo" viewBox="0 0 100 70" aria-hidden="true"><path d="M58 4a22 22 0 1 0 24 30 18 18 0 0 1-24-30Z" fill="#f1d27a"/><path d="m82 10 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#f1d27a"/><path d="M4 68V54h8V44l3-8 3 8v10h8c0-10 8-15 14-18 6 3 14 8 14 18h6v-6c3-8 9-8 12 0v6h8V46l3-6 3 6v22Z" fill="#c9a24e"/></svg><div><h1>Daily Dua</h1><p class="tag">My Daily Duas &amp; Adhkar</p></div></div><div class="topr"><button type="button" id="find" aria-label="Search"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/><circle cx="12" cy="12" r="6.5"/></svg></button></div><div class="datep"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><p class="sub" id="date"></p></div><input type="search" id="q" placeholder="Search dua…" hidden>
     <div class="bar" role="group" aria-label="Filters">
       <button class="f" data-f="ALL">All</button>
-      <button class="f" data-f="AM">AM</button>
-      <button class="f" data-f="PM">PM</button>
-      <button class="f" data-f="GEN">GEN</button>
+      <button class="f" data-f="AM">AM <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 17a5 5 0 0 1 10 0M3 18h18M5 21h14M12 7V4M5.5 11 3.8 9.3M18.5 11l1.7-1.7"/></svg> Morning</button>
+      <button class="f" data-f="PM">PM <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" style="fill:currentColor"/></svg> Evening</button>
+      <button class="f" data-f="GEN">General <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="2"/><rect x="14" y="4" width="6" height="6" rx="2"/><rect x="4" y="14" width="6" height="6" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/></svg></button>
     </div>
   </header>
 
@@ -335,16 +413,17 @@ html body .row.wide{padding-right:5px}
     <span class="count" id="count"></span>
     <div class="rt">
       <button id="fs" class="rb" aria-label="Letter size" title="Letter size">Aa</button>
-      <button id="data" class="rb" aria-label="Backup and copy" title="Backup / copy duas">💾</button>
-      <button id="hid" class="rb" aria-label="Show hidden items" title="Show hidden items">🙈</button>
-      <button id="reord" class="rb" aria-label="Reorder" title="Reorder">↕</button>
-      <button id="pics" class="rb" aria-label="Read pictures" title="Read pictures">🖼️</button>
-      <button id="sync" class="rb" aria-label="Sync" title="Sync">⟳</button>
+      <button id="data" class="rb" aria-label="Backup and copy" title="Backup / copy duas"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 4h13l3 3v13H4Z"/><path d="M8 4v5h7V4M7 20v-7h10v7"/></svg></button>
+      <button id="hid" class="rb" aria-label="Show hidden items" title="Show hidden items"><span class="hands">🤲</span></button>
+      <button id="reord" class="rb" aria-label="Reorder" title="Reorder"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg></button>
+      <button id="pics" class="rb" aria-label="Read pictures" title="Read pictures"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4.5 18 5-5 3.5 3.5 3-3 4 4"/></svg></button>
+      <button id="sync" class="rb" aria-label="Sync" title="Sync"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 10a7.5 7.5 0 0 1 13-3l2 2M20 4v5h-5M19 14a7.5 7.5 0 0 1-13 3l-2-2M4 20v-5h5"/></svg></button>
       <button id="reset" class="rb" aria-label="Reset ticks" title="Reset ticks">R</button>
     </div>
   </div>
 
   <div id="list"></div>
+  <nav class="nav"><button type="button" data-n="home" class="on"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 11 12 3l9 8M6 10v10h4v-6h4v6h4V10"/></svg><small>Home</small></button><button type="button" data-n="duas"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></svg><small>Duas</small></button><button type="button" data-n="prog"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 20v-6M12 20V9M18 20V4" style="stroke-width:3.5"/></svg><small>Progress</small></button><button type="button" data-n="coll"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3Z"/></svg><small>Collections</small></button><button type="button" data-n="cloud"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 18H6a4 4 0 0 1-.5-8 6.5 6.5 0 0 1 12.7-1A4.5 4.5 0 0 1 18 18h-1M12 20v-8M9 14.500l3-3 3 3"/></svg><small>Sync</small></button><button type="button" data-n="acct"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg><small>Account</small></button></nav>
 </main>
 
 <div class="modal" id="modal" hidden>
@@ -352,7 +431,7 @@ html body .row.wide{padding-right:5px}
     <h2 id="mt">Add item</h2>
     <div id="basic">
     <label for="fn">Name of due</label>
-    <input type="text" id="fn" placeholder="e.g. Morning adhkar">
+    <input type="text" dir="auto" id="fn" placeholder="e.g. Morning adhkar">
     <label>Time</label>
     <div class="seg" id="fc">
       <button type="button" class="f" data-c="AM">AM</button>
@@ -670,7 +749,7 @@ function render(){
   $('list').innerHTML=vis.map(function(v,k){
     var i=v.it,c=v.c,d=isDone(i,c),key=i.id+'|'+c;
     var nI=i.imgs.length,nL=i.links.length;
-    var head=(k===0||vis[k-1].c!==c?'<h3 class="gh">'+({AM:'AM · Morning',PM:'PM · Evening',GEN:'General'})[c]+'</h3>':'')+'<div class="row '+c+(reorder?'':' wide')+(d?' done':'')+(i.on?'':' off')+'" data-id="'+i.id+'" data-c="'+c+'">'+
+    var head=(k===0||vis[k-1].c!==c?'<h3 class="gh">'+({AM:'☀ AM • Morning Duas',PM:'☾ PM • Evening Duas',GEN:'✦ General Duas'})[c]+'</h3>':'')+'<div class="row '+c+(reorder?'':' wide')+(d?' done':'')+(i.on?'':' off')+'" data-id="'+i.id+'" data-c="'+c+'">'+
     '<input type="checkbox" class="chk" data-a="chk" aria-label="Done"'+(d?' checked':'')+(i.on?'':' disabled')+'>'+
     '<div class="name">'+esc(i.name)+(reorder&&i.rems&&i.rems.length?' ⏰':'')+'</div>';
     if(reorder)return head+'<button class="mv" data-a="up" aria-label="Move up">▲</button><button class="mv" data-a="down" aria-label="Move down">▼</button></div>';
@@ -682,7 +761,7 @@ function render(){
     (i.on?'':'<button class="en" data-a="tog" aria-label="Enable this item">👁️ Enable</button>')+
     '<button class="dots" data-a="menu" aria-label="Options">⋮</button>'+
     (popKey===key?'<div class="popbar"><button data-a="pic">🖼️<small>Picture</small></button><button data-a="vid">▶️<small>Play</small></button><button data-a="media">📎<small>Attach</small></button><button data-a="rem">⏰<small>Reminder</small></button></div>':'')+
-    (menuId===key?'<div class="menu"><button data-a="edit">✏️ Edit</button><button data-a="media">➕ Add / remove link or picture</button><button data-a="rem">⏰ Reminders</button><button data-a="tog">'+(i.on?'🙈 Disable (hide)':'👁️ Enable (show)')+'</button><button data-a="share">📤 Share</button><button class="del" data-a="del">🗑️ Delete</button></div>':'')+
+    (menuId===key?'<div class="menu"><div class="sty"><button type="button" data-s="auto">Auto</button><button type="button" data-s="left">Left</button><button type="button" data-s="center">Middle</button><button type="button" data-s="right">Right</button></div><div class="sty"><button type="button" data-s="down">A−</button><button type="button" data-s="reset">Normal</button><button type="button" data-s="up">A+</button></div><button data-a="edit">✏️ Edit</button><button data-a="media">➕ Add / remove link or picture</button><button data-a="rem">⏰ Reminders</button><button data-a="tog">'+(i.on?'🙈 Disable (hide)':'👁️ Enable (show)')+'</button><button data-a="share">📤 Share</button><button class="del" data-a="del">🗑️ Delete</button></div>':'')+
     '</div>';
     if(nI&&openP[key+'|pic']){
       out+='<div class="pnl '+c+'" data-id="'+i.id+'" data-c="'+c+'"><div class="pnn">'+esc(i.name)+'</div>'+
@@ -735,7 +814,7 @@ $('reord').onclick=function(){
 /* Hidden list: shows disabled items so each can be enabled one by one */
 $('hid').onclick=function(){
   showOff=!showOff;menuId=null;this.classList.toggle('on',showOff);
-  this.textContent=showOff?'👁️':'🙈';
+  this.innerHTML=showOff?'👁️':'<span class="hands">🤲</span>';
   render();toast(showOff?'Showing hidden items':'Hidden items closed');
 };
 
@@ -1145,6 +1224,56 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').c
 
 checkMidnight();render();checkReminders();
 if(secret())sync(false);
+})();
+</script>
+<script>
+/* search, settings and the bottom bar */
+(function(){
+  var g=function(i){return document.getElementById(i);},q=g('q'),list=g('list');
+  function filter(){var v=q.hidden?'':q.value.trim().toLowerCase();list.querySelectorAll('.row').forEach(function(r){r.style.display=!v||r.querySelector('.name').textContent.toLowerCase().indexOf(v)>=0?'':'none';});}
+  g('find').onclick=function(){q.hidden=!q.hidden;if(!q.hidden)q.focus();else q.value='';filter();};
+  q.addEventListener('input',filter);new MutationObserver(filter).observe(list,{childList:true});
+  g('gear').onclick=function(){g('data').click();};
+  function all(){var b=document.querySelector('.bar .f[data-f="ALL"]');if(!b.classList.contains('on'))b.click();list.scrollTop=0;}
+  function say(m){var t=g('toast');t.textContent=m;t.className='show';clearTimeout(say.t);say.t=setTimeout(function(){t.className='';},2500);}
+  document.querySelector('.nav').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var n=b.getAttribute('data-n');
+    if(n==='home'){list.scrollTop=0;}else if(n==='duas')all();else if(n==='cloud')g('sync').click();
+    else if(n==='prog')say('Today: '+g('count').textContent);else say(b.textContent+': coming soon');
+  });
+})();
+</script>
+<script>
+/* Each dua can have its own side (Arabic right, English left by itself) and letter size. Kept on this phone. */
+(function(){
+  var KEY='dailyDuaStyle',list=document.getElementById('list'),st={};
+  try{st=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+  function apply(){
+    list.querySelectorAll('.row.wide').forEach(function(r){
+      var n=r.querySelector('.name'),o=st[r.getAttribute('data-id')]||{};
+      var rtl=/[֐-ࣿיִ-﷿ﹰ-﻿]/.test(n.textContent);
+      n.dir=rtl?'rtl':'ltr';
+      n.style.textAlign=o.al||(rtl?'right':'left');
+      n.style.fontSize='';
+      if(o.k&&o.k!==1)n.style.fontSize=(parseFloat(getComputedStyle(n).fontSize)*o.k)+'px';
+      r.querySelectorAll('.sty [data-s]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-s')===(o.al||'auto'));});
+    });
+  }
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('[data-s]');if(!b)return;
+    e.stopPropagation();
+    var id=b.closest('.row').getAttribute('data-id'),o=st[id]||(st[id]={}),s=b.getAttribute('data-s');
+    if(s==='up')o.k=Math.min(1.8,Math.round(((o.k||1)+0.15)*100)/100);
+    else if(s==='down')o.k=Math.max(0.7,Math.round(((o.k||1)-0.15)*100)/100);
+    else if(s==='reset')delete o.k;
+    else if(s==='auto')delete o.al;
+    else o.al=s;
+    try{localStorage.setItem(KEY,JSON.stringify(st));}catch(x){}
+    apply();
+  },true);
+  new MutationObserver(apply).observe(list,{childList:true});
+  new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
+  apply();
 })();
 </script>
 </body>
